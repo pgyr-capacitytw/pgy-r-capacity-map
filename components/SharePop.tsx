@@ -6,7 +6,10 @@ export default function SharePop({ draft, onClose }: { draft: string; onClose: (
   const [copied, setCopied] = useState(false);
   const send = async () => {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-      try { await navigator.share({ text: draft }); onClose(); } catch { /* 使用者取消 */ }
+      // 網址分開傳,iPhone 分享選單才會顯示網站圖示和名稱,而不是「字」。系統會把網址接在文字後面,所以文字裡拿掉最後那個網址
+      const m = draft.match(/(https?:\/\/\S+)\s*$/);
+      const share = m ? { text: draft.slice(0, m.index).trimEnd(), url: m[1] } : { text: draft };
+      try { await navigator.share(share); onClose(); } catch { /* 使用者取消 */ }
       return;
     }
     try { await navigator.clipboard.writeText(draft); setCopied(true); setTimeout(() => { setCopied(false); onClose(); }, 1200); } catch { /* 無法複製 */ }
