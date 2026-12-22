@@ -3,5 +3,5 @@ import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://pgyr-capacity.vercel.app/sitemap.xml" };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://pgyr-capacitytw.vercel.app/sitemap.xml" };
 }

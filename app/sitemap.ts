@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { data } from "@/lib/data";
 
 export const dynamic = "force-static";
-const BASE = "https://pgyr-capacity.vercel.app";
+const BASE = "https://pgyr-capacitytw.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

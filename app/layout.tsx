@@ -11,7 +11,7 @@ import "./globals.css";
 const TITLE = "PGY/R 容額地圖", DESC = `查台灣各醫院的 PGY 與專科住院醫師（R1）訓練容額，可依科別、地區比較 97 到 ${data.meta.specLatestYear} 學年的名額變化，資料整理自衛福部公告。`;
 // 分享連結時的預覽(LINE、FB 等):各頁都用網站名稱和大圖,不跟著分頁標題變
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pgyr-capacity.vercel.app"),
+  metadataBase: new URL("https://pgyr-capacitytw.vercel.app"),
   title: TITLE, description: DESC,
   keywords: ["PGY 容額", "PGY1", "PGY2", "住院醫師容額", "住院醫師名額", "住院醫師訓練容額", "專科醫師容額", "專科醫師訓練容額", "R1 名額", "各醫院名額", "選科", "內科", "外科", "家醫科", "皮膚科", "衛福部公告", "醫院 PGY 名額"],
   openGraph: { title: TITLE, description: DESC, siteName: TITLE, type: "website", locale: "zh_TW", images: [{ url: "/og-v1.png", width: 1280, height: 640, alt: TITLE }] },
