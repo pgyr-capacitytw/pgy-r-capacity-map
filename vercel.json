@@ -1,4 +1,7 @@
 {
   "framework": "nextjs",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "rewrites": [
+    { "source": "/googlebc3c9ad06476cac1.html", "destination": "/google-site-verification.txt" }
+  ]
 }
