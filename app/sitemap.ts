@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+import { data } from "@/lib/data";
+
+export const dynamic = "force-static";
+const BASE = "https://pgyr-capacity.vercel.app";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    "/", "/specialty/", "/want/", "/sources/",
+    ...Object.keys(data.specialties).map((s) => `/specialty/${s}/`),
+    ...data.hospitals.map((h) => `/hospital/${h.slug}/`),
+  ];
+  return paths.map((p) => ({ url: BASE + p }));
+}

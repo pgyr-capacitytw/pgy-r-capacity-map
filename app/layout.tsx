@@ -13,6 +13,7 @@ const TITLE = "PGY/R 容額地圖", DESC = "查各醫院的 PGY 與專科住院�
 export const metadata: Metadata = {
   metadataBase: new URL("https://pgyr-capacity.vercel.app"),
   title: TITLE, description: DESC,
+  keywords: ["PGY 容額", "PGY1", "PGY2", "住院醫師容額", "住院醫師訓練容額", "專科醫師訓練容額", "R1 名額", "選科", "內科", "外科", "家醫科", "皮膚科", "衛福部公告", "醫院 PGY 名額"],
   openGraph: { title: TITLE, description: DESC, siteName: TITLE, type: "website", locale: "zh_TW", images: [{ url: "/og-v1.png", width: 1280, height: 640, alt: TITLE }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og-v1.png"] },
 };
