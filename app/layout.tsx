@@ -4,7 +4,7 @@ import { data } from "@/lib/data";
 import ReportForm from "@/components/ReportForm";
 import Welcome from "@/components/Welcome";
 import ShareSite from "@/components/ShareSite";
-import { NOTION_URL } from "@/lib/site";
+import { NOTION_URL, SITE_UPDATED } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-Hant-TW">
       <body>
-        <Header updated={[meta.specLatestDate, meta.pgyLatestDate].sort().at(-1)!} />
+        <Header updated={[meta.specLatestDate, meta.pgyLatestDate, SITE_UPDATED].sort().at(-1)!} />
         <main>{children}</main>
         <footer>
           <ReportForm />
