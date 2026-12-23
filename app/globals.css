@@ -423,3 +423,5 @@ footer > .report { padding: 24px 20px 0 var(--fpad); max-width: calc(var(--fpad)
   .brand-row { justify-content: space-between; padding-bottom: 6px; }
   .brand-row .brand { padding-bottom: 0; }
 }
+.about-text p { margin: 0 0 10px; line-height: 1.7; }
+.about-text p:last-child { margin-bottom: 0; }

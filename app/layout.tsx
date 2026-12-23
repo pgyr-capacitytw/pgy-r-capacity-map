@@ -4,6 +4,7 @@ import { data } from "@/lib/data";
 import ReportForm from "@/components/ReportForm";
 import Welcome from "@/components/Welcome";
 import ShareSite from "@/components/ShareSite";
+import AboutSite from "@/components/AboutSite";
 import { NOTION_URL, SITE_UPDATED } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESC, siteName: TITLE, type: "website", locale: "zh_TW", images: [{ url: "/og-v1.png", width: 1280, height: 640, alt: TITLE }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: ["/og-v1.png"] },
 };
+const range = (ys: string[]) => { const n = ys.map(Number); return `${Math.min(...n)}–${Math.max(...n)}`; };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -43,7 +45,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a href="https://dep.mohw.gov.tw/DOMA/lp-964-106.html" target="_blank" rel="noreferrer">PGY 公告專區</a>
           </p>
           <p>
-            整理：LHS｜<a href="/about/">關於</a>｜<a href="mailto:capacitymaplhs@icloud.com">capacitymaplhs@icloud.com</a>｜
+            整理：LHS｜<AboutSite spec={range(Object.values(data.specialties).flatMap((s) => Object.keys(s.years)))} pgy={range(data.hospitals.flatMap((h) => Object.keys(h.pgy)))} />｜<a href="mailto:capacitymaplhs@icloud.com">capacitymaplhs@icloud.com</a>｜
             <a href="https://github.com/pgyr-capacitytw/pgy-r-capacity-map" target="_blank" rel="noreferrer">原始碼 GitHub</a>｜
             <a href={NOTION_URL} target="_blank" rel="noreferrer">Notion 資料庫</a>｜<ShareSite />｜資料 CC BY 4.0、程式碼 MIT
           </p>
