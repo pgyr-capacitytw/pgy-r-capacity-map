@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import LevelTag from "./LevelTag";
 import Trend from "./Trend";
-import { type Cell, COUNTIES, cellText, countyRank, hasSeats, yearList, yearRange, sortSeats } from "@/lib/util";
+import { type Cell, cellText, countyRank, hasSeats, inArea, yearList, yearRange, sortSeats } from "@/lib/util";
+import AreaSelect from "./AreaSelect";
 import MoreYears from "./MoreYears";
 
 export type Row = {
@@ -26,7 +27,7 @@ export default function SpecialtyView({ name, rows, sources, pdf = false, note }
 
   const value = (r: Row) => { const c = r.years[latest]?.cell; return c ? sortSeats(c) : -1; };
   const visible = rows.filter((r) => years.some((y) => r.years[y]));
-  const list = visible.filter((r) => !county || r.county === county)
+  const list = visible.filter((r) => inArea(r.county, county))
     .sort((a, b) => value(b) - value(a) || countyRank(a.county) - countyRank(b.county) || a.label.localeCompare(b.label, "zh-Hant"));
 
   return (
@@ -47,11 +48,8 @@ export default function SpecialtyView({ name, rows, sources, pdf = false, note }
       <section>
         <h2>各院容額</h2>
         <div className="filters">
-          <label>縣市
-            <select value={county} onChange={(e) => setCounty(e.target.value)}>
-              <option value="">全部</option>
-              {COUNTIES.filter((n) => visible.some((r) => r.county === n)).map((n) => <option key={n}>{n}</option>)}
-            </select>
+          <label>地區
+            <AreaSelect value={county} onChange={setCounty} counties={visible.map((r) => r.county)} />
           </label>
           <span className="muted small">共 {list.length} 家，依 {latest} 學年度名額排序。0：列於公告但無名額；—：該年度未列於公告。{list.some((r) => Object.values(r.years).some((d) => d?.cell?.shared.length)) && "共用：數家醫院合計名額，未分至各院。"}</span>
         </div>
