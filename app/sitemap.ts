@@ -6,7 +6,7 @@ const BASE = "https://pgyr-capacitytw.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "/", "/specialty/", "/specialty/pgy/", "/want/", "/sources/",
+    "/", "/specialty/", "/specialty/pgy/", "/want/", "/sources/", "/about/",
     ...Object.keys(data.specialties).map((s) => `/specialty/${s}/`),
     ...data.hospitals.map((h) => `/hospital/${h.slug}/`),
   ];
