@@ -11,7 +11,8 @@ export default function Page() {
     key: h.key, label: h.short, slug: h.slug, county: h.county, level: h.level,
     years: Object.fromEntries(Object.entries(h.pgy).map(([y, p]) => [y, {
       cell: { own: p.n, shared: [], tb: 0 }, shared: "", names: [],
-      notes: [...(p.original !== null ? [`原核定 ${p.original} 名`] : []), ...(p.military !== null ? [`軍費生 ${p.military} 名（依公告備註）`] : [])],
+      // 原核定(113 學年全部醫院都有修正)不逐列放,改在上方一句帶過
+      notes: p.military !== null ? [`軍費生 ${p.military} 名（依公告備註）`] : [],
     }])),
   }));
   const byYear = new Map<number, Source>();
@@ -24,7 +25,7 @@ export default function Page() {
     <>
       <h1 className="sr-only">PGY1 訓練容額歷年變化</h1>
       <SpecialtyPicker current="pgy" options={opts.filter((o) => o.now)} older={opts.filter((o) => !o.now)} />
-      <SpecialtyView name="PGY1" rows={rows} sources={[...byYear.values()]} pdf />
+      <SpecialtyView name="PGY1" rows={rows} sources={[...byYear.values()]} pdf note="113 學年度為修正後名額，原核定名額見各醫院頁。" />
     </>
   );
 }

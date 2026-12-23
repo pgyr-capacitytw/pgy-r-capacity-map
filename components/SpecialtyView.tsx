@@ -15,7 +15,7 @@ export type Source = { year: number; total: number; date: string; zip: string; f
 const ext = { target: "_blank", rel: "noreferrer" } as const;
 
 // pdf:PGY 的公告是 PDF(科別是 ZIP)
-export default function SpecialtyView({ name, rows, sources, pdf = false }: { name: string; rows: Row[]; sources: Source[]; pdf?: boolean }) {
+export default function SpecialtyView({ name, rows, sources, pdf = false, note }: { name: string; rows: Row[]; sources: Source[]; pdf?: boolean; note?: string }) {
   const kind = pdf ? "公告 PDF" : "官方 ZIP";
   const [all, setAll] = useState(false);
   const [county, setCounty] = useState("");
@@ -34,7 +34,7 @@ export default function SpecialtyView({ name, rows, sources, pdf = false }: { na
       <section>
         <h2>全台每年名額</h2>
         <Trend label={`${name}全台每年名額`} points={[...years].reverse().map((y) => ({ year: y, total: src[y].total }))} />
-        <p className="small muted">各院{name}名額合計（名）。</p>
+        <p className="small muted">各院{name}名額合計（名）。{note}</p>
         {years.filter((y) => src[y].check).map((y) => (
           <p key={y} className="small muted">{y} 學年度公告合計與各院加總不符（{src[y].check!.replace("不符:", "")}），本站採各院加總。</p>
         ))}
