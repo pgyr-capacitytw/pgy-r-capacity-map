@@ -1,6 +1,14 @@
 {
   "framework": "nextjs",
   "outputDirectory": ".next",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "capacity-site-five.vercel.app" }],
+      "destination": "https://pgyr-capacitytw.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/googlebc3c9ad06476cac1.html", "destination": "/google-site-verification.txt" }
   ]
