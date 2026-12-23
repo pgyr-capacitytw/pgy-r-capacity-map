@@ -14,7 +14,9 @@ export type Source = { year: number; total: number; date: string; zip: string; f
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
 
-export default function SpecialtyView({ name, rows, sources }: { name: string; rows: Row[]; sources: Source[] }) {
+// pdf:PGY 的公告是 PDF(科別是 ZIP)
+export default function SpecialtyView({ name, rows, sources, pdf = false }: { name: string; rows: Row[]; sources: Source[]; pdf?: boolean }) {
+  const kind = pdf ? "公告 PDF" : "官方 ZIP";
   const [all, setAll] = useState(false);
   const [county, setCounty] = useState("");
   const latest = Math.max(...sources.map((s) => s.year));
@@ -87,7 +89,7 @@ export default function SpecialtyView({ name, rows, sources }: { name: string; r
                       return (
                         <td key={y} className="num">
                           {c ? <a className={hasSeats(c) ? "val" : "zero"} href={src[y].zip} {...ext}
-                            title={`${src[y].date} 公告，官方 ZIP 內的 ${src[y].file}`}>{cellText(c)}</a> : <span className="muted">—</span>}
+                            title={pdf ? `${src[y].date} 公告，${src[y].file}` : `${src[y].date} 公告，官方 ZIP 內的 ${src[y].file}`}>{cellText(c)}</a> : <span className="muted">—</span>}
                         </td>
                       );
                     })}
@@ -103,8 +105,8 @@ export default function SpecialtyView({ name, rows, sources }: { name: string; r
         <h2>公告來源</h2>
         <ul className="remarks">
           {years.map((y) => (
-            <li key={y}>{y} 學年度:{src[y].date} 公告,<a href={src[y].zip} {...ext}>官方 ZIP</a>，檔名 {src[y].file}
-              <details><summary>公告文號</summary><div className="muted">{src[y].docs}</div></details></li>
+            <li key={y}>{y} 學年度:{src[y].date} 公告,<a href={src[y].zip} {...ext}>{kind}</a>，檔名 {src[y].file}
+              {src[y].docs && <details><summary>公告文號</summary><div className="muted">{src[y].docs}</div></details>}</li>
           ))}
         </ul>
       </section>

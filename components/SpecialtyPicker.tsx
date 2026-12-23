@@ -12,6 +12,7 @@ export default function SpecialtyPicker({ current = "", options, older = [] }: {
         <span className="pick"><select aria-label="科別" value={current}
           onChange={(e) => router.push(e.target.value ? `/specialty/${e.target.value}/` : "/specialty/", { scroll: false })}>
           <option value="">各科</option>
+          <option value="pgy">PGY</option>
           {options.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}
           {older.length > 0 && <optgroup label="僅早年有公告">{older.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}</optgroup>}
         </select></span>

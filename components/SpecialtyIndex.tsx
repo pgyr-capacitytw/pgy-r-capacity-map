@@ -31,16 +31,16 @@ export default function SpecialtyIndex({ rows, pgy }: { rows: Row[]; pgy: Row["p
             </thead>
             <tbody>
               {(() => {
-                // PGY1 固定在第一列,不參與排序;沒有單獨頁面,不可點
+                // PGY1 固定在第一列,不參與排序;點進去是 PGY 頁
                 const byYear = new Map(pgy.map((p) => [p.year, p.total]));
                 const first = byYear.get(years[0]), lastN = byYear.get(years.at(-1)!);
                 const d = first !== undefined && lastN !== undefined ? lastN - first : null;
                 return (
-                  <tr className="pgy-row">
-                    <th scope="row">PGY1</th>
+                  <tr className="pgy-row go" onClick={() => router.push("/specialty/pgy/")}>
+                    <th scope="row"><Link href="/specialty/pgy/">PGY1</Link></th>
                     {years.map((y) => <td key={y} className="num">{byYear.get(y) ?? "—"}</td>)}
                     <td className={`num ${d === null ? "muted" : d < 0 ? "down" : d > 0 ? "up" : "muted"}`}>{d === null ? "—" : d > 0 ? `+${d}` : d === 0 ? "持平" : d}</td>
-                    <td aria-hidden="true" />
+                    <td className="chev" aria-hidden="true">›</td>
                   </tr>
                 );
               })()}
