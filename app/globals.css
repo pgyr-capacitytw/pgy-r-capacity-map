@@ -427,6 +427,7 @@ footer > .report { padding: 24px 20px 0 var(--fpad); max-width: calc(var(--fpad)
 .about-pop .welcome-body { max-height: 70vh; overflow: auto; padding: 20px 28px; }
 .about-text p, .about-text ul { margin: 0 0 14px; line-height: 1.8; font-size: 15px; }
 .about-text ul { padding-left: 1.2em; }
+.about-text a { font-weight: 700; text-decoration: underline; color: inherit; }
 .about-text li { margin-bottom: 4px; }
 .about-text > :last-child { margin-bottom: 0; }
 @media (max-width: 600px) { .about-pop { padding: 10px; } .about-pop .welcome-body { max-height: 72vh; padding: 16px 18px; } }
