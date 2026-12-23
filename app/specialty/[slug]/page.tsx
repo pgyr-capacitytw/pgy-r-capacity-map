@@ -6,10 +6,13 @@ import { cellOf, sharedSentence, shortName } from "@/lib/util";
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(data.specialties).map((slug) => ({ slug }));
 type Props = { params: Promise<{ slug: string }> };
+// 常見的簡稱，放進分頁標題讓搜尋簡稱也找得到
+const ALIAS: Record<string, string> = { family: "家醫科", emergency: "急診科", radiology: "放射科", neurology: "神經內科" };
 
 export async function generateMetadata({ params }: Props) {
   const s = data.specialties[(await params).slug];
-  return { title: `${s.name}住院醫師容額（R1）｜PGY/R 容額地圖`, alternates: { canonical: `/specialty/${s.slug}/` } };
+  const alias = ALIAS[s.slug] ? `（${ALIAS[s.slug]}）` : "";
+  return { title: `${s.name}${alias}住院醫師容額（R1）｜PGY/R 容額地圖`, alternates: { canonical: `/specialty/${s.slug}/` } };
 }
 
 export default async function Page({ params }: Props) {
