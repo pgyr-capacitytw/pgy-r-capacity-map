@@ -431,3 +431,4 @@ footer > .report { padding: 24px 20px 0 var(--fpad); max-width: calc(var(--fpad)
 .about-text li { margin-bottom: 4px; }
 .about-text > :last-child { margin-bottom: 0; }
 @media (max-width: 600px) { .about-pop { padding: 10px; } .about-pop .welcome-body { max-height: 72vh; padding: 16px 18px; } }
+.about-text .about-author{font-size:13px;color:var(--muted,#6b7280);margin-bottom:10px}

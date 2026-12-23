@@ -15,6 +15,7 @@ export default function AboutSite() {
           <div className="welcome-box">
             <div className="welcome-head"><h2>關於本站</h2></div>
             <div className="welcome-body about-text">
+          <p className="about-author">本站作者：LHS</p>
               <p>我是 2026 年申請 PGY 的<b>大六醫學生</b>。</p>
               <p>準備申請時，會想知道各醫院 PGY 收幾個人、哪幾家有我想走的科、這幾年名額是增加還是減少。這些數字其實都公開在衛福部，不過散在每一年的公告 PDF 裡，要一份一份下載下來對照，要花很多時間還是挺麻煩的。</p>
               <p>所以我把專科 97–115 學年度、PGY 108–115 學年度的公告整理起來，做成這個網站：</p>
