@@ -1,6 +1,6 @@
 import { data } from "@/lib/data";
 
-export const metadata = { title: "原始公告 | PGY/R 容額地圖" };
+export const metadata = { title: "原始公告｜PGY/R 容額地圖", alternates: { canonical: "/sources/" } };
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
 

@@ -8,7 +8,8 @@ export const generateStaticParams = () => Object.keys(data.specialties).map((slu
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  return { title: `${data.specialties[(await params).slug].name} | PGY/R 容額地圖` };
+  const s = data.specialties[(await params).slug];
+  return { title: `${s.name}住院醫師容額（R1）｜PGY/R 容額地圖`, alternates: { canonical: `/specialty/${s.slug}/` } };
 }
 
 export default async function Page({ params }: Props) {
@@ -36,7 +37,7 @@ export default async function Page({ params }: Props) {
   }));
   return (
     <>
-      <h1 className="sr-only">{s.name}</h1>
+      <h1 className="sr-only">{s.name}住院醫師訓練容額</h1>
       <SpecialtyPicker current={s.slug} options={opts.filter((o) => o.now)} older={opts.filter((o) => !o.now)} />
       <SpecialtyView name={s.name} rows={[...rows.values()]} sources={sources} />
     </>

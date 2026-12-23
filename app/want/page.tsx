@@ -3,7 +3,7 @@ import { buildCards } from "@/lib/cards";
 import { data } from "@/lib/data";
 
 // 分頁標題用網站名稱;原本的「我想要 | ...」在分享預覽裡讀起來很怪
-export const metadata = { title: "PGY/R 容額地圖" };
+export const metadata = { title: "PGY/R 容額地圖", alternates: { canonical: "/want/" } };
 
 export default function Page() {
   const { depts, cards } = buildCards();

@@ -4,6 +4,8 @@ import SpecialtyPicker from "@/components/SpecialtyPicker";
 import { data } from "@/lib/data";
 import { DEFAULT_FROM } from "@/lib/util";
 
+export const metadata = { title: "各科住院醫師容額歷年變化｜PGY/R 容額地圖", alternates: { canonical: "/specialty/" } };
+
 export default function Page() {
   const all = Object.values(data.specialties);
   const current = all.filter((s) => s.years[data.meta.specLatestYear]);
@@ -13,7 +15,7 @@ export default function Page() {
   for (const h of Object.values(data.hospitals)) for (const [y, p] of Object.entries(h.pgy)) if (p.n !== null) pgyTotals.set(Number(y), (pgyTotals.get(Number(y)) ?? 0) + p.n);
   return (
     <>
-      <h1 className="sr-only">歷年變化</h1>
+      <h1 className="sr-only">各科住院醫師容額與 PGY 容額歷年變化</h1>
       <SpecialtyPicker options={current.map((s) => ({ slug: s.slug, name: s.name }))} older={old.map((s) => ({ slug: s.slug, name: s.name }))} />
       <SpecialtyIndex rows={current.map((s) => ({ slug: s.slug, name: s.name,
         points: Object.entries(s.years).map(([y, v]) => ({ year: Number(y), total: v.total }))

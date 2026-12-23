@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return { title: `${data.hospitals.find((h) => h.slug === slug)!.short} | PGY/R 容額地圖` };
+  return { title: `${data.hospitals.find((h) => h.slug === slug)!.short} PGY 與住院醫師容額｜PGY/R 容額地圖`, alternates: { canonical: `/hospital/${slug}/` } };
 }
 
 export default async function Page({ params }: Props) {
