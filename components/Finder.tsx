@@ -21,7 +21,10 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
   const [view, setView] = useState<"list" | "map">("map");
   const [county, setCounty] = useState("");
   const [dept, setDept] = useState("");
-  const [sortKey, setSortKey] = useState<"county" | "seats">("county");
+  // 沒按過排序按鈕時:選了科別依名額排,沒選科別依縣市由北到南
+  const [sortPick, setSortKey] = useState<"county" | "seats" | null>(null);
+  const sortDefault = dept ? "seats" : "county";
+  const sortKey = sortPick ?? sortDefault;
   const [pgyOn, setShowPgy] = useState(true); // 關掉給已過 PGY、只看住院醫師容額的人用
   const [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null); // 電腦版滑過列表的醫院,地圖上標出來
@@ -46,7 +49,8 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
     setCounty(q.get("county") ?? "");
     setDept(q.get("dept") ?? "");
     setShowPgy(q.get("pgy") !== "0");
-    if (q.get("sort") === "seats") setSortKey("seats");
+    const s = q.get("sort");
+    if (s === "seats" || s === "county") setSortKey(s);
     setReady(true);
   }, []);
   useEffect(() => {
@@ -56,9 +60,9 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
     if (county) q.set("county", county);
     if (dept) q.set("dept", dept);
     if (!pgyOn) q.set("pgy", "0");
-    if (sortKey === "seats") q.set("sort", "seats");
+    if (sortPick && sortPick !== sortDefault) q.set("sort", sortPick);
     history.replaceState(history.state, "", q.size ? `?${q}` : location.pathname);
-  }, [ready, view, county, dept, pgyOn, sortKey]);
+  }, [ready, view, county, dept, pgyOn, sortPick, sortDefault]);
   // 科別選 PGY(不選專科)時一定顯示 PGY;選了專科才可以把 PGY 關掉
   const showPgy = pgyOn || !dept;
 

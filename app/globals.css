@@ -128,7 +128,7 @@ details > summary { font-weight: 600; padding: 8px 0; }
 .report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .reports { list-style: none; padding: 0; margin: 0 0 24px; max-width: 720px; }
 .reports li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.reports dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 8px 0 0; }
+.reports dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; }
 .reports dt { font-weight: 600; white-space: nowrap; }
 .reports dd { margin: 0; }
 .report-title svg { color: var(--accent); }
