@@ -35,12 +35,15 @@ export default function ReportForm() {
 
   return (
     <form className="report" onSubmit={send}>
+      <div className="report-head">
       <label htmlFor="report-text" className="report-title">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 6.5 12 13l8.5-6.5" />
         </svg>
         信箱
       </label>
+      <a href="/reports/" className="small">回報處理狀況</a>
+      </div>
       <textarea id="report-text" rows={3} value={text} onChange={(e) => { setText(e.target.value); setState("idle"); }}
         placeholder="歡迎回報系統錯誤、資訊更新、功能回饋及建議" maxLength={MAX} />
       <input className="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} name="website" />
