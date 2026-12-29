@@ -176,7 +176,6 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
               <span key={l.name}><i style={{ background: l.color }} />{l.name}</span>))}
             {list.some((c) => !c.level) && <span><i style={{ background: NO_LEVEL_COLOR }} />其他</span>}
           </p>
-          <p className="muted">數字圈是靠得很近的幾家醫院，點一下放大。</p>
           <p className="muted">顏色：評鑑層級；圓點大小：{dept ? `${deptName}名額` : "PGY1 名額"}{showPgy && dept ? `；空心：${deptName} 0 名或未列於公告` : ""}。</p>
           {noCoord.length > 0 && (
             <p className="muted">{noCoord.length} 家尚無座標，未標示於地圖：{noCoord.map((c) => c.short).join("、")}</p>
