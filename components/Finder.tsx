@@ -81,7 +81,7 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
   const pgyCount = list.filter((c) => c.pgy).length;
   // 說明目前列的是哪一學年度:專科公告比 PGY 晚出來時,兩者年度不同
   const specLatest = Math.max(...depts.map((d) => d.year));
-  const askHint = !dept ? `列出 ${pgyYear} 學年度 PGY1 名額。`
+  const askHint = !dept ? `已更新 ${pgyYear} 學年度 PGY1 名額。`
     : `${deptYear === specLatest && specLatest < pgyYear ? `各科住院醫師 ${specLatest + 1} 學年度尚未公告，` : ""}${deptName}列出 ${deptYear} 學年度${showPgy && deptYear !== pgyYear ? `、PGY1 列出 ${pgyYear} 學年度` : ""}名額。`;
   const deptText = (c: Card) => {
     const d = c.dept[dept];
