@@ -30,8 +30,8 @@ export default function MapView({ points, highlight, onShare }: { points: Point[
     // 大的先放,當作圈的中心
     for (const it of [...markers.current].sort((a, b) => b[1].n - a[1].n)) {
       const px = m.project(it[1].coord, z);
-      // 中心點幾乎被蓋住才合併,只是邊緣相碰的照樣分開畫
-      const g = merge ? groups.find((g) => g.px.distanceTo(px) < Math.max(g.r, it[1].r) * 0.7) : undefined;
+      // 離圈中心 28px 內就併進去,數字圈之間才不會互相疊住
+      const g = merge ? groups.find((g) => g.px.distanceTo(px) < 28) : undefined;
       if (g) g.items.push(it); else groups.push({ px, r: it[1].r, items: [it] });
     }
     for (const g of groups) {
@@ -43,8 +43,8 @@ export default function MapView({ points, highlight, onShare }: { points: Point[
         keyboard: true, title: `${g.items.length} 家醫院，點一下放大`,
       }).addTo(lg);
       c.on("click", () => {
-        // 一次放大到圈裡的醫院都分得開(最多到不再合併的 10),至少放大兩級
-        m.flyTo(bounds.getCenter(), Math.max(z + 2, Math.min(m.getBoundsZoom(bounds.pad(0.3)), 10)), { duration: 0.4 });
+        // 點一下就直接放大到圈裡的醫院都分得開,不用一層一層點
+        m.flyTo(bounds.getCenter(), Math.max(z + 2, Math.min(m.getBoundsZoom(bounds.pad(0.3)), 12)), { duration: 0.4 });
       });
       for (const [slug] of g.items) groupOf.current.set(slug, c);
     }
