@@ -445,8 +445,8 @@ footer > .report { padding: 24px 20px 0 var(--fpad); max-width: calc(var(--fpad)
 /* 底圖改灰階:畫面上只有評鑑層級是彩色,綠色山區不再跟區域醫院的綠點撞色 */
 .map .leaflet-tile-pane { filter: grayscale(1) contrast(.9) brightness(1.06); }
 /* 疊在一起的醫院合成一個圈,寫家數 */
-.map-group { display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px #fff; cursor: pointer; }
-.map-group.hl { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--ink); }
+.map .map-group { display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; cursor: pointer; }
+.map .map-group.hl { background: var(--ink); color: #fff; }
 /* 手機才顯示的操作提示 */
 @media (hover: hover) { .touch-only { display: none; } }
 /* 手機地圖矮一點,往下滑就看得到列表 */

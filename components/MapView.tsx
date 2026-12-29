@@ -34,7 +34,7 @@ export default function MapView({ points, highlight, onShare }: { points: Point[
     for (const g of groups) {
       if (g.items.length === 1) { g.items[0][1].m.addTo(lg); continue; }
       const bounds = L.latLngBounds(g.items.map(([, k]) => k.coord));
-      const size = Math.round(26 + Math.min(16, g.items.length * 1.5));
+      const size = 24 + Math.min(10, g.items.length);
       const c = L.marker(m.unproject(g.px, z), {
         icon: L.divIcon({ className: "map-group", html: `<span>${g.items.length}</span>`, iconSize: [size, size] }),
         keyboard: true, title: `${g.items.length} 家醫院，點一下放大`,
