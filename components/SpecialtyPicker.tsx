@@ -16,7 +16,7 @@ export default function SpecialtyPicker({ current = "", options, older = [] }: {
           {options.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}
           {older.length > 0 && <optgroup label="僅早年有公告">{older.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}</optgroup>}
         </select></span>
-        {" "}住院醫師訓練容額
+        {current === "pgy" ? " 訓練容額" : " 住院醫師訓練容額"}
       </p>
     </div>
   );

@@ -6,7 +6,14 @@ export const COUNTIES = ["基隆市", "臺北市", "新北市", "桃園市", "�
   "雲林縣", "嘉義市", "嘉義縣", "臺南市", "高雄市", "屏東縣", "宜蘭縣", "花蓮縣", "臺東縣"];
 export const countyRank = (c: string) => { const i = COUNTIES.indexOf(c); return i < 0 ? 99 : i; };
 
-export const shortName = (key: string, names: Record<string, NameInfo>) => names[key]?.short ?? key.replace(/[((]委託.*$/, "");
+// 沒有 PGY 的醫院沒有自訂短名:去掉「XX醫療財團法人」「附設民眾診療服務處」「(委託…經營)」這類公告全名的部分
+export function plainName(key: string) {
+  let s = key.replace(/[-－(（]委託.*$/, "").replace(/附設民眾診療服務處$/, "").replace(/^(.+)\1$/, "$1");
+  const t = s.replace(/[^、暨及—]*?(?:財團|社團)法人/g, "");
+  if (t.length >= 3) s = t;
+  return s.replace(/^國立臺灣大學醫學院附設醫院/, "臺大").replace(/^臺北市立聯合醫院(.+院區)$/, "北市聯醫$1").replace(/^衛生福利部/, "部立");
+}
+export const shortName = (key: string, names: Record<string, NameInfo>) => names[key]?.short ?? plainName(key);
 
 export type Cell = {
   own: number | null; // 這家(含同院其他公告名稱)的名額合計

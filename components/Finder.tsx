@@ -140,9 +140,9 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
             <option value="">PGY</option>
             {depts.map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
           </select></span>
-          {" 住院醫師訓練容額"}
+          {dept ? " 住院醫師訓練容額" : " 訓練容額"}
         </p>
-        <p className="ask-hint">{askHint}</p>
+        <p className="ask-hint">{askHint}非官方整理，名額以衛福部及各醫院公告為準。</p>
         <div className="ask-sub">
           {dept && <label className="check">
             <input type="checkbox" checked={pgyOn} onChange={(e) => setShowPgy(e.target.checked)} />同時顯示 PGY
@@ -176,6 +176,7 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
               <span key={l.name}><i style={{ background: l.color }} />{l.name}</span>))}
             {list.some((c) => !c.level) && <span><i style={{ background: NO_LEVEL_COLOR }} />其他</span>}
           </p>
+          <p className="muted touch-only">用兩指移動或縮放地圖；數字圈是疊在一起的醫院，點一下放大。</p>
           <p className="muted">顏色：評鑑層級；圓點大小：{dept ? `${deptName}名額` : "PGY1 名額"}{showPgy && dept ? `；空心：${deptName} 0 名或未列於公告` : ""}。</p>
           {noCoord.length > 0 && (
             <p className="muted">{noCoord.length} 家尚無座標，未標示於地圖：{noCoord.map((c) => c.short).join("、")}</p>

@@ -6,6 +6,7 @@ import { useState } from "react";
 export type Row = { slug: string; name: string; points: { year: number; total: number }[] };
 
 export default function SpecialtyIndex({ rows, pgy }: { rows: Row[]; pgy: Row["points"] }) {
+  // PGY 公告比各科早出來:表格只列到各科最新學年度,PGY 較新的年度另外寫一行
   const router = useRouter();
   const [sort, setSort] = useState<"order" | "latest" | "diff">("order");
   const years = rows[0]?.points.map((p) => p.year) ?? [];
@@ -16,7 +17,10 @@ export default function SpecialtyIndex({ rows, pgy }: { rows: Row[]; pgy: Row["p
   return (
     <>
       <h2>全台 PGY 及各科名額，{years[0]}–{years.at(-1)} 學年度</h2>
-        <div className="scroll">
+      {pgy.filter((p) => p.year > (years.at(-1) ?? Infinity)).map((p) => (
+        <p key={p.year} className="small muted">PGY1 {p.year} 學年度已公告，全台 {p.total} 名；各科住院醫師 {p.year} 學年度尚未公告。</p>
+      ))}
+        <div className="scroll no-cap">
           <table className="rows">
             <thead>
               <tr>

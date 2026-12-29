@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import { data } from "@/lib/data";
 import ReportForm from "@/components/ReportForm";
-import Welcome from "@/components/Welcome";
 import ShareSite from "@/components/ShareSite";
 import AboutSite from "@/components/AboutSite";
 import { NOTION_URL, SITE_UPDATED } from "@/lib/site";
@@ -49,7 +48,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a href={NOTION_URL} target="_blank" rel="noreferrer">Notion 資料庫</a>｜<ShareSite />｜資料 CC BY 4.0、程式碼 MIT
           </p>
         </footer>
-        <Welcome />
         <Analytics />
       </body>
     </html>
