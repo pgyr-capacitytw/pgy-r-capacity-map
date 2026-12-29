@@ -6,7 +6,7 @@ export default function Reports() {
   return (
     <>
       <h1>回報處理狀況</h1>
-      <p className="note">頁尾信箱收到的回報及處理結果，新的在上面。</p>
+      <p className="note">頁尾信箱收到的回報及處理結果。</p>
       <ul className="reports">
         {REPORTS.map((r) => (
           <li key={r.date + r.content}>
