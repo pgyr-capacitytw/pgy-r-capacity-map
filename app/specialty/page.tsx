@@ -21,7 +21,7 @@ export default function Page() {
         points: Object.entries(s.years).map(([y, v]) => ({ year: Number(y), total: v.total }))
           .filter((p) => p.year >= DEFAULT_FROM).sort((a, b) => a.year - b.year) }))}
         pgy={[...pgyTotals].map(([year, total]) => ({ year, total }))} />
-      <p className="small muted">116 學年度尚未公告。僅早年有公告:{old.map((s, i) => (
+      <p className="small muted">各科住院醫師 {data.meta.specLatestYear + 1} 學年度尚未公告。僅早年有公告:{old.map((s, i) => (
         <span key={s.slug}>{i > 0 && "、"}<Link href={`/specialty/${s.slug}/`}>{s.name}</Link></span>
       ))}</p>
     </>

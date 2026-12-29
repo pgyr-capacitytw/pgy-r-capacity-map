@@ -79,6 +79,10 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
   const pgyYear = Math.max(...cards.flatMap((c) => (c.pgy?.current ? [c.pgy.year] : [])));
   const deptYear = depts.find((d) => d.slug === dept)?.year;
   const pgyCount = list.filter((c) => c.pgy).length;
+  // 說明目前列的是哪一學年度:專科公告比 PGY 晚出來時,兩者年度不同
+  const specLatest = Math.max(...depts.map((d) => d.year));
+  const askHint = !dept ? `列出 ${pgyYear} 學年度 PGY1 名額。`
+    : `${deptYear === specLatest && specLatest < pgyYear ? `各科住院醫師 ${specLatest + 1} 學年度尚未公告，` : ""}${deptName}列出 ${deptYear} 學年度${showPgy && deptYear !== pgyYear ? `、PGY1 列出 ${pgyYear} 學年度` : ""}名額。`;
   const deptText = (c: Card) => {
     const d = c.dept[dept];
     if (!d) return null;
@@ -138,7 +142,7 @@ export default function Finder({ cards, depts }: { cards: Card[]; depts: { slug:
           </select></span>
           {" 住院醫師訓練容額"}
         </p>
-        <p className="ask-hint">116 學年度尚未公告，僅列出 {pgyYear} 學年度名額。</p>
+        <p className="ask-hint">{askHint}</p>
         <div className="ask-sub">
           {dept && <label className="check">
             <input type="checkbox" checked={pgyOn} onChange={(e) => setShowPgy(e.target.checked)} />同時顯示 PGY
