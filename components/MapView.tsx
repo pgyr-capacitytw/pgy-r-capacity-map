@@ -24,11 +24,14 @@ export default function MapView({ points, highlight, onShare }: { points: Point[
     lg.clearLayers();
     groupOf.current.clear();
     const z = m.getZoom();
+    // 放大到 10 以上就不合併,每家都看得到
+    const merge = z < 10;
     const groups: { px: L.Point; r: number; items: [string, Mk][] }[] = [];
     // 大的先放,當作圈的中心
     for (const it of [...markers.current].sort((a, b) => b[1].n - a[1].n)) {
       const px = m.project(it[1].coord, z);
-      const g = groups.find((g) => g.px.distanceTo(px) < g.r + it[1].r);
+      // 中心點幾乎被蓋住才合併,只是邊緣相碰的照樣分開畫
+      const g = merge ? groups.find((g) => g.px.distanceTo(px) < Math.max(g.r, it[1].r) * 0.7) : undefined;
       if (g) g.items.push(it); else groups.push({ px, r: it[1].r, items: [it] });
     }
     for (const g of groups) {
@@ -40,17 +43,15 @@ export default function MapView({ points, highlight, onShare }: { points: Point[
         keyboard: true, title: `${g.items.length} 家醫院，點一下放大`,
       }).addTo(lg);
       c.on("click", () => {
-        const next = m.getBoundsZoom(bounds.pad(0.3));
-        if (next > z) m.flyToBounds(bounds.pad(0.3), { duration: 0.4 }); else m.setView(bounds.getCenter(), z + 2);
+        // 一次放大到圈裡的醫院都分得開(最多到不再合併的 10),至少放大兩級
+        m.flyTo(bounds.getCenter(), Math.max(z + 2, Math.min(m.getBoundsZoom(bounds.pad(0.3)), 10)), { duration: 0.4 });
       });
       for (const [slug] of g.items) groupOf.current.set(slug, c);
     }
   };
 
   useEffect(() => {
-    // 手機(沒有滑鼠):單指留給捲動頁面,兩指才移動或縮放地圖
-    const touch = window.matchMedia("(hover: none)").matches;
-    const m = L.map(el.current!, { dragging: !touch }).setView([23.7, 120.95], 8);
+    const m = L.map(el.current!).setView([23.7, 120.95], 8);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);

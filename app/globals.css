@@ -442,13 +442,11 @@ footer > .report { padding: 24px 20px 0 var(--fpad); max-width: calc(var(--fpad)
 @media (max-width: 600px) { .about-pop { padding: 10px; } .about-pop .welcome-body { max-height: 72vh; padding: 16px 18px; } }
 .about-text .about-author{font-size:13px;color:var(--muted,#6b7280);margin-bottom:10px}
 /* Impeccable 檢查後的調整 */
-/* 底圖改灰階:畫面上只有評鑑層級是彩色,綠色山區不再跟區域醫院的綠點撞色 */
-.map .leaflet-tile-pane { filter: grayscale(1) contrast(.9) brightness(1.06); }
+/* 底圖降低彩度:留一點海和陸地的顏色,但不會跟評鑑層級的圓點搶 */
+.map .leaflet-tile-pane { filter: grayscale(.75) contrast(.92) brightness(1.04); }
 /* 疊在一起的醫院合成一個圈,寫家數 */
 .map .map-group { display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; cursor: pointer; }
 .map .map-group.hl { background: var(--ink); color: #fff; }
-/* 手機才顯示的操作提示 */
-@media (hover: hover) { .touch-only { display: none; } }
 /* 手機地圖矮一點,往下滑就看得到列表 */
 @media (max-width: 899px) { .map { height: 52vh; } }
 /* 歷年變化總表不放在內層捲動框裡,整頁一起捲 */
