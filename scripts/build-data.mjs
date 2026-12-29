@@ -29,7 +29,7 @@ const num = (s) => (s === "" ? null : Number(s));
 const fail = (m) => { throw new Error(m); };
 
 const spec = read(src("專科容額_全部_97-115.csv"));
-const pgy = read(src("PGY容額_108-115.csv"));
+const pgy = read(src("PGY容額_108-116.csv"));
 const attrPath = process.env.HOSP_ATTR ?? src("醫院屬性.csv");
 const attrs = new Map((existsSync(attrPath) ? read(attrPath) : []).map((r) => [r["醫院比對名"], r]));
 
